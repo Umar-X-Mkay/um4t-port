@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK — Umar Khan | Web Developer & Creative Digital Enthusiast</title>
+  <meta name="description" content="Personal portfolio of Umar Khan, Web Developer from Saddar, Peshawar, Pakistan. Crafting luxury digital experiences with Three.js, GSAP, and modern web technologies." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Import Map for Three.js ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Cinematic Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-monogram">UK</div>
+      <div class="preloader-name">UMAR KHAN</div>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-percent" id="preloader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor Glow (Desktop) -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo" aria-label="UK — Umar Khan Home">
+        <span class="logo-badge">UK</span>
+        <span class="logo-divider">—</span>
+        <span class="logo-text">UMAR KHAN</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-gold btn-sm magnetic">Let's Talk</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Animated Mobile Menu Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#contact" class="btn btn-gold mobile-cta">Let's Talk</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero section">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Side -->
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal-hero">
+            <span class="eyebrow-line"></span>
+            <span>HELLO, I'M</span>
+          </div>
+
+          <h1 class="hero-title reveal-hero">
+            <span class="gold-gradient-text">UMAR KHAN</span>
+          </h1>
+
+          <p class="hero-subtitle reveal-hero">
+            WEB DEVELOPER &amp; CREATIVE DIGITAL ENTHUSIAST
+          </p>
+
+          <p class="hero-description reveal-hero">
+            I create modern, responsive and visually stunning digital experiences using creative web technologies.
+          </p>
+
+          <div class="hero-buttons reveal-hero">
+            <a href="#projects" class="btn btn-gold magnetic">Explore My Projects</a>
+            <a href="#contact" class="btn btn-outline magnetic">Contact Me</a>
+            <button type="button" id="download-cv-btn" class="btn btn-ghost magnetic">Download CV</button>
+          </div>
+
+          <div class="hero-contact-strip reveal-hero">
+            <a href="mailto:umarfarooq65pk@gmail.com" class="contact-pill">
+              <span class="pill-label">EMAIL</span>
+              <span class="pill-value">umarfarooq65pk@gmail.com</span>
+            </a>
+            <a href="tel:+923104108294" class="contact-pill">
+              <span class="pill-label">PHONE</span>
+              <span class="pill-value">+92 310 4108294</span>
+            </a>
+            <div class="contact-pill">
+              <span class="pill-label">LOCATION</span>
+              <span class="pill-value">Saddar, Peshawar, Pakistan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Portrait Frame + Orbital Rings + 3D Accent -->
+        <div class="hero-visual">
+          <div class="portrait-stage" id="hero-portrait-stage">
+            <div class="orbital-ring ring-outer" aria-hidden="true"></div>
+            <div class="orbital-ring ring-middle" aria-hidden="true"></div>
+            <div class="orbital-ring ring-inner" aria-hidden="true"></div>
+            <div class="portrait-glow" aria-hidden="true"></div>
+
+            <div class="portrait-frame glass-card">
+              <img
+                src="assets/umar-profile.jpg"
+                alt="Umar Khan — Web Developer"
+                class="portrait-img"
+                data-portrait="umar"
+              />
+              <div class="portrait-fallback" hidden>
+                <div class="fallback-monogram">UK</div>
+                <p class="fallback-title">Umar Khan</p>
+                <p class="fallback-hint">Place your photo at<br /><code>assets/umar-profile.jpg</code></p>
+              </div>
+              <div class="portrait-frame-border" aria-hidden="true"></div>
+            </div>
+
+            <div class="floating-glass-tag tag-top">
+              <span class="status-dot"></span>
+              <span>Available for Creative Web Projects</span>
+            </div>
+
+            <div class="floating-glass-tag tag-bottom">
+              <span class="tag-mono">3D / WEBGL</span>
+              <span>Interactive Experiences</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About Section">
+        <span class="scroll-text">SCROLL</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="about section">
+      <div class="container about-grid">
+        <div class="about-visual reveal-up">
+          <div class="about-frame glass-card">
+            <span class="corner corner-tl"></span>
+            <span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span>
+            <span class="corner corner-br"></span>
+
+            <img
+              src="assets/umar-profile.jpg"
+              alt="Portrait of Umar Khan"
+              class="about-img"
+              data-portrait="umar"
+            />
+            <div class="portrait-fallback" hidden>
+              <div class="fallback-monogram">UK</div>
+              <p class="fallback-title">Umar Khan</p>
+              <p class="fallback-hint">Place your photo at<br /><code>assets/umar-profile.jpg</code></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="section-label reveal-up">ABOUT ME</div>
+          <h2 class="section-heading reveal-up">
+            TURNING IDEAS INTO <span class="gold-gradient-text">REALITY.</span>
+          </h2>
+          <p class="about-description reveal-up">
+            "I'm Umar Khan, a passionate web developer from Peshawar, Pakistan. I love creating modern websites, exploring new technologies and developing beautiful digital experiences. My goal is to transform creative ideas into functional and visually impressive websites."
+          </p>
+
+          <div class="about-details-grid reveal-up">
+            <div class="detail-card glass-card">
+              <span class="detail-label">NAME</span>
+              <span class="detail-value">Umar Khan</span>
+            </div>
+            <div class="detail-card glass-card">
+              <span class="detail-label">PROFESSION</span>
+              <span class="detail-value">Web Developer</span>
+            </div>
+            <div class="detail-card glass-card">
+              <span class="detail-label">LOCATION</span>
+              <span class="detail-value">Saddar, Peshawar, Pakistan</span>
+            </div>
+            <div class="detail-card glass-card">
+              <span class="detail-label">PASSION</span>
+              <span class="detail-value">Web Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills section">
+      <div class="container">
+        <div class="section-header-center">
+          <div class="section-label reveal-up">TECHNICAL PROFICIENCY</div>
+          <h2 class="section-heading reveal-up">
+            CORE <span class="gold-gradient-text">SKILLS</span>
+          </h2>
+          <p class="section-subtext reveal-up">
+            Focused mastery of foundational web technologies to craft responsive, interactive, and refined digital interfaces.
+          </p>
+        </div>
+
+        <!-- Shared SVG gradient definition for circular rings -->
+        <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D6A84F" />
+              <stop offset="50%" stop-color="#F2CC78" />
+              <stop offset="100%" stop-color="#B8872E" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="skills-grid">
+          <!-- HTML 93% -->
+          <article class="skill-card glass-card reveal-up" data-percent="93">
+            <div class="skill-ring-wrap">
+              <svg class="skill-ring" viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="ring-track" cx="80" cy="80" r="68"></circle>
+                <circle class="ring-progress" cx="80" cy="80" r="68" stroke="url(#goldRingGradient)"></circle>
+              </svg>
+              <div class="skill-ring-center">
+                <span class="skill-number" data-target="93">0</span><span class="skill-pct">%</span>
+              </div>
+            </div>
+            <h3 class="skill-name">HTML</h3>
+            <p class="skill-desc">Semantic structure, accessible markup, and clean document architecture.</p>
+          </article>
+
+          <!-- CSS 90% -->
+          <article class="skill-card glass-card reveal-up" data-percent="90">
+            <div class="skill-ring-wrap">
+              <svg class="skill-ring" viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="ring-track" cx="80" cy="80" r="68"></circle>
+                <circle class="ring-progress" cx="80" cy="80" r="68" stroke="url(#goldRingGradient)"></circle>
+              </svg>
+              <div class="skill-ring-center">
+                <span class="skill-number" data-target="90">0</span><span class="skill-pct">%</span>
+              </div>
+            </div>
+            <h3 class="skill-name">CSS</h3>
+            <p class="skill-desc">Luxury layouts, responsive grids, glassmorphism, and fluid motion styling.</p>
+          </article>
+
+          <!-- JavaScript 87% -->
+          <article class="skill-card glass-card reveal-up" data-percent="87">
+            <div class="skill-ring-wrap">
+              <svg class="skill-ring" viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="ring-track" cx="80" cy="80" r="68"></circle>
+                <circle class="ring-progress" cx="80" cy="80" r="68" stroke="url(#goldRingGradient)"></circle>
+              </svg>
+              <div class="skill-ring-center">
+                <span class="skill-number" data-target="87">0</span><span class="skill-pct">%</span>
+              </div>
+            </div>
+            <h3 class="skill-name">JavaScript</h3>
+            <p class="skill-desc">Interactive DOM experiences, GSAP choreography, and Three.js 3D scenes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects section">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <div class="section-label reveal-up">SELECTED CONCEPT SHOWCASES</div>
+            <h2 class="section-heading reveal-up">
+              FEATURED <span class="gold-gradient-text">PROJECTS</span>
+            </h2>
+          </div>
+          <p class="section-subtext reveal-up">
+            Curated concept showcases demonstrating automotive, travel, and luxury product web experiences.
+          </p>
+        </div>
+
+        <div class="projects-list">
+          <!-- PROJECT 01 — AUTOMOTIVE -->
+          <article class="project-card glass-card reveal-up" data-project="evo">
+            <div class="project-media">
+              <img
+                src="https://images.unsplash.com/photo-1558199099-ab7fa8a61cb4?auto=format&fit=crop&w=1400&q=85"
+                alt="Mitsubishi Lancer Evolution X automotive showcase"
+                loading="lazy"
+              />
+              <div class="project-media-overlay"></div>
+              <span class="project-badge">CONCEPT SHOWCASE</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">PROJECT 01</span>
+                <span class="project-category">AUTOMOTIVE</span>
+              </div>
+              <h3 class="project-title">Lancer Evolution X Experience</h3>
+              <p class="project-desc">
+                A dark, cinematic automotive concept showcase celebrating the iconic Mitsubishi Lancer Evolution X with dramatic lighting, bold editorial typography, and interactive specification reveals.
+              </p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>GSAP</span>
+                <span>Interactive UI</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-gold magnetic view-project-btn" data-project-id="evo">
+                  View Project
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 — TRAVEL -->
+          <article class="project-card project-card-reverse glass-card reveal-up" data-project="pakistan">
+            <div class="project-media">
+              <img
+                src="https://images.unsplash.com/photo-1632133914376-83306e8f6eb1?auto=format&fit=crop&w=1400&q=85"
+                alt="Majestic mountain landscape in northern Pakistan"
+                loading="lazy"
+              />
+              <div class="project-media-overlay"></div>
+              <span class="project-badge">CONCEPT SHOWCASE</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">PROJECT 02</span>
+                <span class="project-category">TRAVEL</span>
+              </div>
+              <h3 class="project-title">Explore Pakistan</h3>
+              <p class="project-desc">
+                An atmospheric travel concept highlighting the breathtaking peaks and valleys of northern Pakistan—from Hunza and Passu Cones to Skardu and the Karakoram Range—with fluid scroll storytelling.
+              </p>
+              <div class="project-tags">
+                <span>Editorial Layout</span>
+                <span>ScrollTrigger</span>
+                <span>Responsive</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-gold magnetic view-project-btn" data-project-id="pakistan">
+                  View Project
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 03 — PRODUCT SHOWCASE -->
+          <article class="project-card glass-card reveal-up" data-project="audio">
+            <div class="project-media">
+              <img
+                src="https://images.unsplash.com/photo-1607456803676-73f1a361f662?auto=format&fit=crop&w=1400&q=85"
+                alt="Luxury dark studio headphones product showcase"
+                loading="lazy"
+              />
+              <div class="project-media-overlay"></div>
+              <span class="project-badge">CONCEPT SHOWCASE</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">PROJECT 03</span>
+                <span class="project-category">PRODUCT SHOWCASE</span>
+              </div>
+              <h3 class="project-title">Premium Audio Experience</h3>
+              <p class="project-desc">
+                A luxury flagship headphone product concept crafted in obsidian and metallic gold, featuring interactive acoustic cards, micro-animations, and studio-grade visual presentation.
+              </p>
+              <div class="project-tags">
+                <span>Product UI</span>
+                <span>Glassmorphism</span>
+                <span>Gold Motion</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-gold magnetic view-project-btn" data-project-id="audio">
+                  View Project
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="section-label reveal-up">GET IN TOUCH</div>
+          <h2 class="section-heading reveal-up">
+            LET'S WORK <span class="gold-gradient-text">TOGETHER.</span>
+          </h2>
+          <p class="contact-lead reveal-up">
+            Have a project idea or want to collaborate on a modern web experience? Reach out directly or send a message below.
+          </p>
+
+          <div class="contact-cards reveal-up">
+            <a href="mailto:umarfarooq65pk@gmail.com" class="contact-item glass-card">
+              <span class="contact-item-label">EMAIL</span>
+              <span class="contact-item-value">umarfarooq65pk@gmail.com</span>
+            </a>
+            <a href="tel:+923104108294" class="contact-item glass-card">
+              <span class="contact-item-label">PHONE</span>
+              <span class="contact-item-value">+92 310 4108294</span>
+            </a>
+            <div class="contact-item glass-card">
+              <span class="contact-item-label">LOCATION</span>
+              <span class="contact-item-value">Saddar, Peshawar, Pakistan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap glass-card reveal-up">
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required />
+              <span class="field-error" id="error-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              <span class="field-error" id="error-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Project inquiry or collaboration" required />
+              <span class="field-error" id="error-subject"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea>
+              <span class="field-error" id="error-message"></span>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full magnetic" id="submit-btn">
+              Send Message
+            </button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-badge">UK</span>
+          <span class="logo-divider">—</span>
+          <span class="logo-text">UMAR KHAN</span>
+        </div>
+        <p class="footer-role">Web Developer — Saddar, Peshawar, Pakistan</p>
+        <div class="footer-contact-links">
+          <a href="mailto:umarfarooq65pk@gmail.com">umarfarooq65pk@gmail.com</a>
+          <a href="tel:+923104108294">+92 310 4108294</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social (Editable)</h4>
+        <ul>
+          <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://instagram.com/your-username" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://dribbble.com/your-username" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Umar Khan. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Project Preview Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
+    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project preview">&times;</button>
+      <div class="modal-image-wrap">
+        <img id="modal-image" src="" alt="" />
+        <span class="project-badge">CONCEPT SHOWCASE</span>
+      </div>
+      <div class="modal-content">
+        <span class="project-category" id="modal-category"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Main Script -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
