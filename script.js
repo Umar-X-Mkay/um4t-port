@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = () => prefersReducedMotion.matches;
 
 // =========================================================
 // 1. PORTRAIT FALLBACK HANDLER (Preserves user's real photo)
@@ -25,14 +27,14 @@ const preloaderPercent = document.getElementById('preloader-percent');
 
 function runPreloader() {
   const progress = { value: 0 };
-  if (typeof gsap === 'undefined') {
+  if (reducedMotion() || typeof gsap === 'undefined') {
     if (preloader) preloader.style.display = 'none';
     return;
   }
 
   gsap.to(progress, {
     value: 100,
-    duration: 1.25,
+    duration: 0.7,
     ease: 'power2.inOut',
     onUpdate: () => {
       const pct = Math.round(progress.value);
@@ -42,7 +44,7 @@ function runPreloader() {
     onComplete: () => {
       gsap.to(preloader, {
         yPercent: -100,
-        duration: 0.85,
+        duration: 0.55,
         ease: 'power4.inOut',
         onComplete: () => {
           if (preloader) preloader.style.display = 'none';
@@ -83,8 +85,21 @@ function toggleMobileMenu(forceClose = false) {
   mobileMenu.classList.toggle('open', shouldOpen);
   menuToggle.setAttribute('aria-expanded', String(shouldOpen));
   mobileMenu.setAttribute('aria-hidden', String(!shouldOpen));
+  mobileMenu.inert = !shouldOpen;
   document.body.style.overflow = shouldOpen ? 'hidden' : '';
+  if (shouldOpen) {
+    mobileMenu.querySelector('.mobile-link')?.focus();
+  } else if (forceClose && document.activeElement?.closest?.('#mobile-menu')) {
+    menuToggle.focus();
+  }
 }
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileMenu?.classList.contains('open')) {
+    toggleMobileMenu(true);
+    menuToggle?.focus();
+  }
+});
 
 if (menuToggle) {
   menuToggle.addEventListener('click', () => toggleMobileMenu());
@@ -115,7 +130,7 @@ const sectionObserver = new IntersectionObserver(
 sections.forEach((sec) => sectionObserver.observe(sec));
 
 // Subtle cursor glow
-if (cursorGlow && window.matchMedia('(hover: hover)').matches) {
+if (cursorGlow && !reducedMotion() && window.matchMedia('(hover: hover)').matches) {
   window.addEventListener('pointermove', (e) => {
     cursorGlow.style.left = `${e.clientX}px`;
     cursorGlow.style.top = `${e.clientY}px`;
@@ -224,8 +239,7 @@ function initThreeScene() {
   heroGroup.add(knot);
   floatingObjects.push({ mesh: knot, baseY: -1.45, speed: 0.9, phase: 2.7 });
 
-  // Secondary Decorative 3D Sculpture: Attempt GLTFLoader for assets/david-statue.glb,
-  // with an actual Three.js procedural marble sculpture + pedestal fallback.
+  // Decorative procedural marble sculpture (no external model to load).
   const sculptureGroup = new THREE.Group();
   sculptureGroup.position.set(isMobile ? 1.15 : 3.55, -1.15, -0.9);
   scene.add(sculptureGroup);
@@ -261,30 +275,10 @@ function initThreeScene() {
     sculptureGroup.add(halo);
   }
 
-  const gltfLoader = new GLTFLoader();
-  gltfLoader.load(
-    'assets/david-statue.glb',
-    (gltf) => {
-      const model = gltf.scene;
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 1.65 / maxDim;
-      model.scale.setScalar(scale);
-
-      box.setFromObject(model);
-      const center = box.getCenter(new THREE.Vector3());
-      model.position.sub(center);
-      sculptureGroup.add(model);
-    },
-    undefined,
-    () => {
-      buildProceduralMarbleSculpture();
-    }
-  );
+  buildProceduralMarbleSculpture();
 
   // Golden Particle Field
-  const particleCount = isMobile ? 160 : 380;
+  const particleCount = isMobile ? 110 : 320;
   const positions = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
     positions[i * 3] = (Math.random() - 0.5) * 14;
@@ -324,8 +318,11 @@ function initThreeScene() {
 
   // Animation Loop
   const clock = new THREE.Clock();
+  let rafId = null;
+  let heroVisible = true;
+
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
 
     pointer.x += (pointer.targetX - pointer.x) * 0.05;
@@ -359,15 +356,50 @@ function initThreeScene() {
     renderer.render(scene, camera);
   }
 
-  animate();
+  function startRendering() {
+    if (rafId === null && heroVisible && !document.hidden) animate();
+  }
+  function stopRendering() {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  const heroSection = document.getElementById('home');
+  if (heroSection && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible) startRendering();
+        else stopRendering();
+      },
+      { threshold: 0.02 }
+    ).observe(heroSection);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopRendering();
+    else startRendering();
+  });
+
+  startRendering();
 }
 
-initThreeScene();
+if (!reducedMotion()) initThreeScene();
 
 // =========================================================
 // 5. GSAP SCROLLTRIGGER & ANIMATED SKILL RINGS
 // =========================================================
-if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+function setSkillRingsFinal() {
+  const circumference = 2 * Math.PI * 68;
+  document.querySelectorAll('.skill-card').forEach((card) => {
+    const percent = Number(card.dataset.percent || 0);
+    const ring = card.querySelector('.ring-progress');
+    const numEl = card.querySelector('.skill-number');
+    if (ring) ring.style.strokeDashoffset = String(circumference * (1 - percent / 100));
+    if (numEl) numEl.textContent = String(percent);
+  });
+}
+
+if (!reducedMotion() && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 
   // Generic section element reveals
@@ -422,7 +454,7 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   });
 
   // Magnetic Buttons
-  if (window.matchMedia('(hover: hover)').matches) {
+  if (!reducedMotion() && window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.magnetic').forEach((btn) => {
       btn.addEventListener('mousemove', (e) => {
         const rect = btn.getBoundingClientRect();
@@ -435,6 +467,9 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       });
     });
   }
+} else {
+  // Reduced motion or CDN failure: show final states immediately.
+  setSkillRingsFinal();
 }
 
 // =========================================================
@@ -442,7 +477,7 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 // =========================================================
 const projectData = {
   evo: {
-    category: 'PROJECT 01 — AUTOMOTIVE (CONCEPT SHOWCASE)',
+    category: 'CONCEPT 01 — AUTOMOTIVE (CONCEPT SHOWCASE)',
     title: 'Lancer Evolution X Experience',
     image: 'https://images.unsplash.com/photo-1558199099-ab7fa8a61cb4?auto=format&fit=crop&w=1400&q=85',
     description:
@@ -454,7 +489,7 @@ const projectData = {
     ]
   },
   pakistan: {
-    category: 'PROJECT 02 — TRAVEL (CONCEPT SHOWCASE)',
+    category: 'CONCEPT 02 — TRAVEL (CONCEPT SHOWCASE)',
     title: 'Explore Pakistan',
     image: 'https://images.unsplash.com/photo-1632133914376-83306e8f6eb1?auto=format&fit=crop&w=1400&q=85',
     description:
@@ -466,7 +501,7 @@ const projectData = {
     ]
   },
   audio: {
-    category: 'PROJECT 03 — PRODUCT SHOWCASE (CONCEPT SHOWCASE)',
+    category: 'CONCEPT 03 — PRODUCT SHOWCASE (CONCEPT SHOWCASE)',
     title: 'Premium Audio Experience',
     image: 'https://images.unsplash.com/photo-1607456803676-73f1a361f662?auto=format&fit=crop&w=1400&q=85',
     description:
@@ -487,9 +522,12 @@ const modalTitle = document.getElementById('modal-title');
 const modalDesc = document.getElementById('modal-description');
 const modalHighlights = document.getElementById('modal-highlights');
 
-function openProjectModal(id) {
+let lastModalTrigger = null;
+
+function openProjectModal(id, trigger = null) {
   const data = projectData[id];
   if (!data || !modal) return;
+  lastModalTrigger = trigger || document.activeElement;
   modalImg.src = data.image;
   modalImg.alt = data.title;
   modalCategory.textContent = data.category;
@@ -498,18 +536,43 @@ function openProjectModal(id) {
   modalHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join('');
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
+  modal.inert = false;
   document.body.style.overflow = 'hidden';
+  modalClose?.focus();
 }
 
 function closeProjectModal() {
-  if (!modal) return;
+  if (!modal || !modal.classList.contains('open')) return;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
+  modal.inert = true;
   document.body.style.overflow = '';
+  if (lastModalTrigger && document.contains(lastModalTrigger)) lastModalTrigger.focus();
+  lastModalTrigger = null;
+}
+
+// Keep Tab focus inside the open modal.
+if (modal) {
+  modal.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !modal.classList.contains('open')) return;
+    const focusable = modal.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
 }
 
 document.querySelectorAll('.view-project-btn').forEach((btn) => {
-  btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+  btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId, btn));
 });
 
 if (modalClose) modalClose.addEventListener('click', closeProjectModal);
@@ -523,47 +586,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 // =========================================================
-// 7. DOWNLOAD CV (Factual Profile Summary)
-// =========================================================
-const downloadCvBtn = document.getElementById('download-cv-btn');
-if (downloadCvBtn) {
-  downloadCvBtn.addEventListener('click', () => {
-    const cvContent = [
-      'UMAR KHAN — WEB DEVELOPER',
-      '========================================',
-      'Location : Saddar, Peshawar, Pakistan',
-      'Email    : umarfarooq65pk@gmail.com',
-      'Phone    : +92 310 4108294',
-      '',
-      'ABOUT',
-      '-----',
-      "I'm Umar Khan, a passionate web developer from Peshawar, Pakistan.",
-      'I love creating modern websites, exploring new technologies and',
-      'developing beautiful digital experiences. My goal is to transform',
-      'creative ideas into functional and visually impressive websites.',
-      '',
-      'TECHNICAL SKILLS',
-      '----------------',
-      '- HTML       : 93%',
-      '- CSS        : 90%',
-      '- JavaScript : 87%',
-      ''
-    ].join('\n');
-
-    const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Umar-Khan-CV.txt';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  });
-}
-
-// =========================================================
-// 8. CONTACT FORM VALIDATION & SUBMISSION
+// 7. CONTACT FORM VALIDATION & SUBMISSION
 // =========================================================
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
@@ -572,6 +595,14 @@ const formStatus = document.getElementById('form-status');
 const FORM_ENDPOINT = '';
 
 if (contactForm) {
+  contactForm.querySelectorAll('input, textarea').forEach((field) => {
+    field.addEventListener('input', () => {
+      field.setAttribute('aria-invalid', 'false');
+      const errEl = document.getElementById(`error-${field.id}`);
+      if (errEl) errEl.textContent = '';
+    });
+  });
+
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -602,15 +633,22 @@ if (contactForm) {
     }
 
     let hasError = false;
+    let firstInvalid = null;
     Object.keys(errors).forEach((key) => {
       const errEl = document.getElementById(`error-${key}`);
+      const field = document.getElementById(key);
       if (errEl) errEl.textContent = errors[key];
-      if (errors[key]) hasError = true;
+      if (field) field.setAttribute('aria-invalid', String(Boolean(errors[key])));
+      if (errors[key]) {
+        hasError = true;
+        if (!firstInvalid) firstInvalid = field;
+      }
     });
 
     if (hasError) {
       formStatus.className = 'form-status error';
       formStatus.textContent = 'Please fix the highlighted fields above.';
+      firstInvalid?.focus();
       return;
     }
 
@@ -630,7 +668,7 @@ if (contactForm) {
         });
         if (!res.ok) throw new Error('Submission failed');
         formStatus.className = 'form-status success';
-        formStatus.textContent = 'Thank you! Your message has been sent to Umar Khan.';
+        formStatus.textContent = 'Thank you! Your message has been sent to Umar Farooq.';
         contactForm.reset();
       } catch {
         formStatus.className = 'form-status error';
@@ -645,7 +683,7 @@ if (contactForm) {
       )}`;
       window.location.href = mailtoUrl;
       formStatus.className = 'form-status success';
-      formStatus.textContent = 'Validated! Opening your email client to send the message.';
+      formStatus.textContent = 'Opening your email app with the message pre-filled — press Send there to deliver it.';
       contactForm.reset();
     }
   });

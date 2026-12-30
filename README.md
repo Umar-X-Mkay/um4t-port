@@ -1,34 +1,50 @@
-# Umar Khan — Personal Portfolio Website
+# Umar Farooq — Personal Portfolio Website
 
-A luxury black and metallic gold personal portfolio website for **Umar Khan** (Web Developer, Saddar, Peshawar, Pakistan), built with **HTML5**, **CSS3**, **Vanilla JavaScript**, **Three.js**, and **GSAP + ScrollTrigger**.
+A luxury black and metallic gold personal portfolio website for **Umar Farooq** (also styled **UM4R F4ROOQ**), a web developer in Saddar, Peshawar, Pakistan. Built with **HTML5**, **CSS3**, **vanilla JavaScript**, **Three.js**, and **GSAP + ScrollTrigger** — no build step and no extra dependencies.
+
+- **Live site:** https://umarfarooq-one.vercel.app/
+- **GitHub:** https://github.com/Umar-X-Mkay
+- **Résumé:** [`resume.html`](resume.html) (printable; use Print / Save as PDF)
 
 ## Project Structure
 
 ```text
-portfolio/
-├── index.html
+um4t-port/
+├── index.html          # Portfolio single page
+├── resume.html         # Printable résumé
 ├── style.css
-├── script.js
+├── script.js           # ES module (Three.js hero, GSAP, modal, form)
 ├── assets/
-│   ├── umar-profile.jpg      # Place your real portrait photograph here
-│   ├── david-statue.glb      # Optional 3D marble statue GLB model (procedural 3D fallback included)
-│   ├── projects/
-│   └── textures/
+│   ├── umar-profile.jpg
+│   └── favicon.svg
 └── README.md
 ```
 
-## Adding Your Photograph & Optional 3D Model
+## Featured Projects
 
-1. **Profile Photograph**: Save your actual photograph as `assets/umar-profile.jpg`. Both the Hero portrait frame and the About Me frame automatically load it.
-2. **Optional 3D Statue Model**: If you have a `.glb` David statue model, place it at `assets/david-statue.glb`. `GLTFLoader` loads it automatically, and falls back to an interactive Three.js 3D sculpture if the file is absent.
+Real, deployed work is featured first on the site:
 
-## Contact Form Email Integration
+- **Hafsa Henna Studio** — live at https://hafsa-web-six.vercel.app/ · source: https://github.com/Umar-X-Mkay/hafsa-web
+  (Imagery is stock-based while final owner content is prepared.)
+- **This portfolio** — live at https://umarfarooq-one.vercel.app/ · source: https://github.com/Umar-X-Mkay/um4t-port
+- **Hafsa Qamar** (earlier iteration) — live at https://hafsaqamar.vercel.app/ · source: https://github.com/Umar-X-Mkay/henna-hafsa
 
-In `script.js`, set `FORM_ENDPOINT` to your [Formspree](https://formspree.io/) endpoint (or similar service) to submit form entries directly via `fetch`. When `FORM_ENDPOINT` is empty, the form validates all fields and opens the visitor's email client pre-addressed to `umarfarooq65pk@gmail.com`.
+The automotive, travel, and product cards below them are **concept showcases**, clearly labelled as design explorations rather than client work.
+
+## Notes on Implementation
+
+- The Three.js hero uses a fully procedural sculpture — there is no external 3D model file to load.
+- Rendering pauses when the hero is offscreen or the tab is hidden, and the 3D scene, preloader, and GSAP animation are skipped for visitors who prefer reduced motion.
+- Content remains visible if the GSAP/Three.js CDNs fail, and the preloader has a CSS failsafe so it can never trap the page.
+- Accessibility: skip link, visible focus styles, focus-managed modal and mobile menu, labelled form fields with inline errors.
+
+## Contact Form
+
+In `script.js`, set `FORM_ENDPOINT` to a [Formspree](https://formspree.io/) endpoint (or similar service) to submit entries directly via `fetch`. While `FORM_ENDPOINT` is empty, the form validates all fields and — as the form itself explains to visitors — opens the visitor's email app with the message pre-filled.
 
 ## Running Locally
 
-Serve the `portfolio/` folder with any static server (required for ES modules & `GLTFLoader`):
+Serve the folder with any static server (required for ES modules):
 
 ```bash
 python -m http.server 8080
