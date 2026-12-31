@@ -24,10 +24,9 @@ um4t-port/
 
 Real, deployed work is featured first on the site:
 
-- **Hafsa Henna Studio** — live at https://hafsa-web-six.vercel.app/ · source: https://github.com/Umar-X-Mkay/hafsa-web
-  (Imagery is stock-based while final owner content is prepared.)
+- **TikTok Video Downloader** — live at https://tiktok-video-downloader-xi.vercel.app · source: https://github.com/Umar-X-Mkay/tiktok-video-downloader
 - **This portfolio** — live at https://umarfarooq-one.vercel.app/ · source: https://github.com/Umar-X-Mkay/um4t-port
-- **Hafsa Qamar** (earlier iteration) — live at https://hafsaqamar.vercel.app/ · source: https://github.com/Umar-X-Mkay/henna-hafsa
+- **Daraz-Style Ecommerce Store** — live at https://daraz-style-ecommerce-website.vercel.app/ · source: https://github.com/Umar-X-Mkay/daraz-style-ecommerce-website
 
 The automotive, travel, and product cards below them are **concept showcases**, clearly labelled as design explorations rather than client work.
 
