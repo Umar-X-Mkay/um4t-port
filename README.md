@@ -1,5 +1,7 @@
 # Umar Farooq — Personal Portfolio Website
 
+![Umar Farooq Portfolio](screenshot.svg)
+
 A red glassmorphism personal portfolio website for **Umar Farooq** (also styled **UM4R F4ROOQ**), a web developer in Peshawar, Pakistan. Built with **HTML5**, **CSS3**, **vanilla JavaScript** and **GSAP + ScrollTrigger** — frosted-glass cards, red glow gradients and scroll animation, no build step.
 
 - **Live site:** https://umarfarooq-one.vercel.app/
