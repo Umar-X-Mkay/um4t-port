@@ -1405,9 +1405,9 @@ section[id] { scroll-margin-top: 96px; }
   text-align: center;
   padding: 32px;
 }
-.art-henna { background: radial-gradient(circle at 30% 20%, rgba(214,168,79,.35), transparent 55%), linear-gradient(150deg, #241a0d, #0c0a07 70%); }
+.art-tiktok { background: radial-gradient(circle at 25% 20%, rgba(37,244,238,.32), transparent 55%), radial-gradient(circle at 78% 82%, rgba(254,44,85,.34), transparent 55%), linear-gradient(150deg, #101418, #07090c 70%); }
 .art-portfolio { background: radial-gradient(circle at 70% 25%, rgba(242,204,120,.32), transparent 55%), linear-gradient(150deg, #171410, #080808 70%); }
-.art-iteration { background: radial-gradient(circle at 50% 80%, rgba(214,168,79,.28), transparent 55%), linear-gradient(160deg, #1d150c, #0a0906 70%); }
+.art-daraz { background: radial-gradient(circle at 30% 18%, rgba(255,90,60,.38), transparent 55%), radial-gradient(circle at 80% 85%, rgba(200,20,40,.32), transparent 55%), linear-gradient(160deg, #220d0d, #0c0606 70%); }
 .project-art-monogram {
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 8vw, 5.5rem);
