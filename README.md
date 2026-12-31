@@ -2,6 +2,8 @@
 
 A luxury black and metallic gold personal portfolio website for **Umar Farooq** (also styled **UM4R F4ROOQ**), a web developer in Saddar, Peshawar, Pakistan. Built with **HTML5**, **CSS3**, **vanilla JavaScript**, **Three.js**, and **GSAP + ScrollTrigger** — no build step and no extra dependencies.
 
+![Umar Farooq Portfolio screenshot](screenshot.svg)
+
 - **Live site:** https://umarfarooq-one.vercel.app/
 - **GitHub:** https://github.com/Umar-X-Mkay
 - **Résumé:** [`resume.html`](resume.html) (printable; use Print / Save as PDF)
