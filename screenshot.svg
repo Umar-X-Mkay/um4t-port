@@ -119,48 +119,44 @@
 
       <!-- screen heading -->
       <text x="944" y="372" font-size="15" font-weight="700" letter-spacing="3" fill="#ff4d4d">SELECTED WORK</text>
-      <text x="1436" y="372" text-anchor="end" font-size="15" fill="#777780">01 — 04</text>
+      <text x="1436" y="372" text-anchor="end" font-size="15" fill="#777780">01 — 03</text>
 
-      <!-- Project card 1: TikTok Downloader -->
+      <!-- Project card 1: YouTube Clone -->
       <g>
         <rect x="944" y="392" width="244" height="102" rx="14" fill="#151518" stroke="#2b2b32" stroke-width="1.5"/>
         <rect x="944" y="392" width="244" height="6" rx="3" fill="url(#red)"/>
-        <circle cx="978" cy="434" r="17" fill="#220d0d" stroke="#7a1515" stroke-width="1.5"/>
-        <path d="M972 424 L988 434 L972 444 Z" fill="#ff4d4d"/>
-        <text x="1008" y="431" font-size="18" font-weight="700" fill="#ffffff">TikTok</text>
-        <text x="1008" y="454" font-size="18" font-weight="700" fill="#ffffff">Downloader</text>
-        <text x="964" y="480" font-size="12.5" letter-spacing="1.5" fill="#8a8a93">01 · VIDEO TOOL</text>
+        <rect x="960" y="418" width="38" height="30" rx="8" fill="#220d0d" stroke="#7a1515" stroke-width="1.5"/>
+        <path d="M974 425 L988 433 L974 441 Z" fill="#ff4d4d"/>
+        <text x="1010" y="431" font-size="18" font-weight="700" fill="#ffffff">YouTube</text>
+        <text x="1010" y="454" font-size="18" font-weight="700" fill="#ffffff">Clone</text>
+        <text x="964" y="480" font-size="12.5" letter-spacing="1.5" fill="#8a8a93">01 · WEB APP</text>
       </g>
-      <!-- Project card 2: Daraz Store -->
+      <!-- Project card 2: TikTok Downloader -->
       <g>
         <rect x="1204" y="392" width="244" height="102" rx="14" fill="#151518" stroke="#2b2b32" stroke-width="1.5"/>
         <rect x="1204" y="392" width="244" height="6" rx="3" fill="#e8e8ec"/>
-        <rect x="1222" y="418" width="34" height="30" rx="6" fill="none" stroke="#e8e8ec" stroke-width="2.5"/>
-        <path d="M1230 418 a9 9 0 0 1 18 0" fill="none" stroke="#e8e8ec" stroke-width="2.5"/>
-        <text x="1268" y="431" font-size="18" font-weight="700" fill="#ffffff">Daraz</text>
-        <text x="1268" y="454" font-size="18" font-weight="700" fill="#ffffff">Store</text>
-        <text x="1224" y="480" font-size="12.5" letter-spacing="1.5" fill="#8a8a93">02 · E-COMMERCE</text>
+        <circle cx="1239" cy="434" r="17" fill="#1b1b1f" stroke="#3a3a41" stroke-width="1.5"/>
+        <path d="M1233 424 L1249 434 L1233 444 Z" fill="#e8e8ec"/>
+        <text x="1268" y="431" font-size="18" font-weight="700" fill="#ffffff">TikTok</text>
+        <text x="1268" y="454" font-size="18" font-weight="700" fill="#ffffff">Downloader</text>
+        <text x="1224" y="480" font-size="12.5" letter-spacing="1.5" fill="#8a8a93">02 · VIDEO TOOL</text>
       </g>
-      <!-- Project card 3: Honda Type R 3D -->
+      <!-- Project card 3: Daraz Store -->
       <g>
         <rect x="944" y="510" width="244" height="102" rx="14" fill="#151518" stroke="#2b2b32" stroke-width="1.5"/>
         <rect x="944" y="510" width="244" height="6" rx="3" fill="#e8e8ec"/>
-        <path d="M960 552 L976 534 L1006 534 L1020 552 L1024 552 L1024 562 L958 562 L958 552 Z" fill="none" stroke="#e8e8ec" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="972" cy="562" r="5" fill="#0d0d0f" stroke="#ff4d4d" stroke-width="2.5"/>
-        <circle cx="1010" cy="562" r="5" fill="#0d0d0f" stroke="#ff4d4d" stroke-width="2.5"/>
-        <text x="1038" y="549" font-size="18" font-weight="700" fill="#ffffff">Honda</text>
-        <text x="1038" y="572" font-size="18" font-weight="700" fill="#ffffff">Type R 3D</text>
-        <text x="964" y="598" font-size="12.5" letter-spacing="1.5" fill="#8a8a93">03 · THREE.JS</text>
+        <rect x="962" y="536" width="34" height="30" rx="6" fill="none" stroke="#e8e8ec" stroke-width="2.5"/>
+        <path d="M970 536 a9 9 0 0 1 18 0" fill="none" stroke="#e8e8ec" stroke-width="2.5"/>
+        <text x="1008" y="549" font-size="18" font-weight="700" fill="#ffffff">Daraz</text>
+        <text x="1008" y="572" font-size="18" font-weight="700" fill="#ffffff">Store</text>
+        <text x="964" y="598" font-size="12.5" letter-spacing="1.5" fill="#8a8a93">03 · E-COMMERCE</text>
       </g>
-      <!-- Project card 4: Fahad HSE -->
+      <!-- Brand card -->
       <g>
-        <rect x="1204" y="510" width="244" height="102" rx="14" fill="#151518" stroke="#2b2b32" stroke-width="1.5"/>
+        <rect x="1204" y="510" width="244" height="102" rx="14" fill="#1d0b0b" stroke="#7a1515" stroke-width="1.5"/>
         <rect x="1204" y="510" width="244" height="6" rx="3" fill="url(#red)"/>
-        <path d="M1239 522 L1258 530 L1258 548 C1258 560 1250 568 1239 573 C1228 568 1220 560 1220 548 L1220 530 Z" fill="none" stroke="#ff4d4d" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M1230 547 L1237 554 L1249 540" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="1272" y="549" font-size="18" font-weight="700" fill="#ffffff">Fahad</text>
-        <text x="1272" y="572" font-size="18" font-weight="700" fill="#ffffff">HSE</text>
-        <text x="1224" y="598" font-size="12.5" letter-spacing="1.5" fill="#8a8a93">04 · PORTFOLIO</text>
+        <text x="1326" y="552" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="2" fill="#ffffff">UM4R F4ROOQ</text>
+        <text x="1326" y="580" text-anchor="middle" font-size="12.5" letter-spacing="1.5" fill="#ff8a8a">3 LIVE PROJECTS SHIPPED</text>
       </g>
     </g>
 
