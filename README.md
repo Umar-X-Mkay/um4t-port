@@ -15,6 +15,7 @@ A premium animated personal portfolio website for **Umar Farooq** (also styled *
 - **YouTube Clone** — live at https://youtube-clone-nine-swart.vercel.app · source: https://github.com/Umar-X-Mkay/youtube-clone
 - **TikTok Video Downloader** — live at https://tiktok-video-downloader-xi.vercel.app · source: https://github.com/Umar-X-Mkay/tiktok-video-downloader
 - **Daraz-Style Ecommerce Store** — live at https://daraz-style-ecommerce-website.vercel.app/ · source: https://github.com/Umar-X-Mkay/daraz-style-ecommerce-website
+- **UM4R F4ROOQ Shoe Store** — live at https://um4r-farooq-shoe-store.vercel.app · source: https://github.com/Umar-X-Mkay/um4r-farooq-shoe-store
 
 ## Running Locally
 
